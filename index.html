@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>張釋之判案記：L7生字注釋練習</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Hanzi Writer (支援筆順動畫與互動描寫測驗) -->
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+  <!-- Google Fonts: 思源黑體 / 楷體 / 8-bit 像素風字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-court: #D1BFA1;
+      --card-wood: #F1D8A0;
+      --card-wood-dark: #E2C07D;
+      --ink-dark: #2B1B12;
+      --seal-red: #B22222;
+      --btn-shadow: #7A5230;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-court);
+      background-image:
+        radial-gradient(rgba(122, 82, 48, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(122, 82, 48, 0.06) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      color: var(--ink-dark);
+      font-family: 'Noto Sans TC', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 淺木紋卡片質感 */
+    .wood-card {
+      background: linear-gradient(180deg, #F5E0B2 0%, var(--card-wood) 55%, #E8CA8B 100%);
+      border: 4px solid #8C5E35;
+      border-radius: 28px;
+      box-shadow: 0 10px 0 #7A5230, 0 14px 24px rgba(43, 27, 18, 0.25);
+    }
+
+    /* 8-bit 像素風對話框 */
+    .pixel-bubble {
+      font-family: 'DotGothic16', 'Noto Sans TC', sans-serif;
+      background-color: #FFFDF7;
+      border: 4px solid #2B1B12;
+      box-shadow:
+        -4px 0 0 0 #2B1B12,
+        4px 0 0 0 #2B1B12,
+        0 -4px 0 0 #2B1B12,
+        0 4px 0 0 #2B1B12,
+        6px 6px 0 0 rgba(43, 27, 18, 0.25);
+      position: relative;
+      padding: 14px 20px;
+      border-radius: 6px;
+    }
+
+    @media (min-width: 768px) {
+      .pixel-bubble::before {
+        content: "";
+        position: absolute;
+        left: -16px;
+        top: 28px;
+        width: 0;
+        height: 0;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-right: 14px solid #2B1B12;
+      }
+      .pixel-bubble::after {
+        content: "";
+        position: absolute;
+        left: -10px;
+        top: 30px;
+        width: 0;
+        height: 0;
+        border-top: 8px solid transparent;
+        border-bottom: 8px solid transparent;
+        border-right: 11px solid #FFFDF7;
+      }
+    }
+
+    /* =========================================================
+       台灣標準直式右側注音排版系統 (強制國字 >= 28px，注音在右側)
+       聲調標示在最後一個韻母的右上角
+       ========================================================= */
+    .zhuyin-text {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px 4px;
+      line-height: 1.45;
+    }
+
+    .char-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 2px 1px;
+    }
+
+    .hanzi {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+    }
+
+    /* 標題或大字區放大 */
+    .text-xl-zhuyin .hanzi {
+      font-size: 36px;
+    }
+    .text-2xl-zhuyin .hanzi {
+      font-size: 44px;
+    }
+
+    /* 右側直式注音容器 */
+    .bopomofo-side {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-left: 2px;
+      min-width: 18px;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.02;
+      color: #3D2618;
+      user-select: none;
+      transition: opacity 0.2s ease, width 0.2s ease;
+    }
+
+    /* 隱藏注音模式 */
+    body.hide-zhuyin .bopomofo-side {
+      display: none !important;
+    }
+
+    /* 輕聲點在第一個注音符號正上方 */
+    .tone-neutral {
+      font-size: 12px;
+      line-height: 0.7;
+      margin-bottom: 1px;
+      color: #B22222;
+    }
+
+    /* 注音符號本體 + 最後一個韻母右上角聲調 */
+    .bpmf-symbol-row {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 14px;
+    }
+
+    .tone-mark {
+      position: absolute;
+      right: -8px;
+      top: -4px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #B22222;
+      line-height: 1;
+    }
+
+    /* 標點符號不加注音但維持高度一致 */
+    .punct-box {
+      display: inline-flex;
+      align-items: center;
+      font-size: 30px;
+      font-weight: 700;
+      margin: 0 2px;
+    }
+
+    /* =========================================================
+       友善無障礙大按鈕 (圓角 24px, 高度 >= 75px, 立體按壓陰影)
+       ========================================================= */
+    .friendly-btn {
+      border-radius: 24px;
+      min-height: 78px;
+      padding: 14px 24px;
+      border: 3px solid #6B4423;
+      background-color: #FFF9EB;
+      color: #2B1B12;
+      box-shadow: 0 7px 0 #7A5230, 0 10px 16px rgba(0, 0, 0, 0.16);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: left;
+    }
+
+    .friendly-btn:hover:not(:disabled) {
+      background-color: #FFF3D1;
+      transform: translateY(-2px);
+      box-shadow: 0 9px 0 #7A5230, 0 12px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .friendly-btn:active:not(:disabled) {
+      transform: translateY(5px);
+      box-shadow: 0 2px 0 #7A5230;
+    }
+
+    .friendly-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* 語音大按鈕 (紅色官印風) */
+    .voice-btn {
+      background: linear-gradient(180deg, #D93829 0%, #B22222 100%);
+      color: #FFFDF7;
+      border-color: #6E1111;
+      box-shadow: 0 7px 0 #6E1111, 0 10px 18px rgba(178, 34, 34, 0.3);
+    }
+    .voice-btn:hover:not(:disabled) {
+      background: linear-gradient(180deg, #E64535 0%, #C42727 100%);
+      box-shadow: 0 9px 0 #6E1111, 0 12px 20px rgba(178, 34, 34, 0.35);
+    }
+    .voice-btn .hanzi {
+      color: #FFFDF7;
+    }
+    .voice-btn .bopomofo-side,
+    .voice-btn .tone-mark,
+    .voice-btn .tone-neutral {
+      color: #FFE4B5;
+    }
+
+    /* 翡翠綠前進按鈕 */
+    .jade-btn {
+      background: linear-gradient(180deg, #2E8B57 0%, #1F6B41 100%);
+      color: #FFFDF7;
+      border-color: #13462A;
+      box-shadow: 0 7px 0 #13462A, 0 10px 18px rgba(31, 107, 65, 0.3);
+    }
+    .jade-btn:hover:not(:disabled) {
+      background: linear-gradient(180deg, #379E64 0%, #257A4B 100%);
+      box-shadow: 0 9px 0 #13462A;
+    }
+    .jade-btn .hanzi {
+      color: #FFFDF7;
+    }
+    .jade-btn .bopomofo-side,
+    .jade-btn .tone-mark,
+    .jade-btn .tone-neutral {
+      color: #D4FFEA;
+    }
+
+    /* 選項按鈕專屬間距 */
+    .option-btn {
+      width: 100%;
+      margin-bottom: 20px;
+      justify-content: flex-start;
+      gap: 16px;
+    }
+
+    /* 田字格筆順練習框 */
+    .tian-zi-ge {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      background-color: #FFFDF7;
+      border: 5px solid #B22222;
+      border-radius: 18px;
+      box-shadow: inset 0 0 16px rgba(178, 34, 34, 0.12), 0 6px 14px rgba(43, 27, 18, 0.18);
+      touch-action: none;
+    }
+    .tian-zi-ge::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      border-top: 2px dashed rgba(178, 34, 34, 0.35);
+      pointer-events: none;
+    }
+    .tian-zi-ge::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      border-left: 2px dashed rgba(178, 34, 34, 0.35);
+      pointer-events: none;
+    }
+
+    /* 進度格玉佩動畫 */
+    @keyframes gemPop {
+      0% { transform: scale(0.4) rotate(-20deg); opacity: 0; }
+      70% { transform: scale(1.2) rotate(5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .gem-filled {
+      animation: gemPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* 官印蓋章彈出動畫 */
+    @keyframes stampSlam {
+      0% { transform: scale(2.4) rotate(-15deg); opacity: 0; }
+      65% { transform: scale(0.92) rotate(3deg); opacity: 1; }
+      85% { transform: scale(1.04) rotate(-1deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .stamp-anim {
+      animation: stampSlam 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-6 hide-zhuyin">
+
+  <!-- =========================================================
+       頂部控制列：課程標題 + 注音顯示開關 + 快速切換測驗
+       ========================================================= -->
+  <header class="max-w-5xl mx-auto mb-4 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3 bg-[#F1D8A0] px-5 py-3 rounded-3xl border-3 border-[#8C5E35] shadow-md">
+      <span class="text-3xl">⚖️</span>
+      <div class="text-xl-zhuyin font-black text-[#2B1B12]" data-zy="張釋之判案記"></div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <!-- 注音顯示/隱藏切換按鈕（預設為隱藏注音，按鈕顯示「顯示注音」） -->
+      <button onclick="toggleZhuyin()" class="friendly-btn !min-h-[64px] !px-5 bg-[#FFFDF7]">
+        <span class="text-2xl mr-2">🔤</span>
+        <span id="zhuyinBtnLabel" class="font-black text-xl">顯示注音</span>
+      </button>
+
+      <!-- 快速切換選單 / 測驗 -->
+      <button onclick="toggleStageQuick()" class="friendly-btn !min-h-[64px] !px-5 bg-[#FFE8B3]">
+        <span class="text-2xl mr-2">🏛️</span>
+        <span id="switchStageBtn" class="font-black text-xl">進入判案測驗</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 陪讀小幫手：張釋之主持人 + 8-bit 對話框 -->
+  <section class="max-w-5xl mx-auto mb-6 wood-card p-4 sm:p-5">
+    <div class="flex flex-col md:flex-row items-center gap-4 md:gap-6">
+      <!-- 張釋之立繪（優先讀取附檔 張釋之.jpg，若預覽環境無本地檔則無縫顯示精緻古風官員插畫） -->
+      <div class="flex-shrink-0 flex flex-col items-center">
+        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-[#FFF8E7] border-4 border-[#7A5230] overflow-hidden shadow-md flex items-center justify-center relative">
+          <img
+            src="張釋之.jpg"
+            alt="張釋之"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; document.getElementById('zhangFallbackSvg').style.display='block';"
+          />
+          <svg id="zhangFallbackSvg" style="display:none;" viewBox="0 0 120 120" class="w-full h-full">
+            <rect width="120" height="120" fill="#FFF8E7"/>
+            <!-- 官帽 -->
+            <rect x="34" y="12" width="52" height="24" rx="6" fill="#4A352D"/>
+            <rect x="28" y="32" width="64" height="6" rx="3" fill="#2E201B"/>
+            <!-- 臉龐 -->
+            <circle cx="60" cy="54" r="22" fill="#FAD2B4"/>
+            <circle cx="52" cy="50" r="2.5" fill="#2B1B12"/>
+            <circle cx="68" cy="50" r="2.5" fill="#2B1B12"/>
+            <path d="M48 45 L55 47" stroke="#2B1B12" stroke-width="2" stroke-linecap="round"/>
+            <path d="M72 45 L65 47" stroke="#2B1B12" stroke-width="2" stroke-linecap="round"/>
+            <!-- 鬍鬚 -->
+            <path d="M52 62 Q60 58 68 62" stroke="#2B1B12" stroke-width="2.5" fill="none"/>
+            <path d="M56 67 L60 76 L64 67 Z" fill="#2B1B12"/>
+            <!-- 官服 -->
+            <path d="M26 116 L34 76 L86 76 L94 116 Z" fill="#5D646B"/>
+            <path d="M46 76 L60 94 L74 76" stroke="#1E4B63" stroke-width="6" fill="none"/>
+            <!-- 竹簡 -->
+            <rect x="64" y="82" width="24" height="22" rx="3" fill="#D8B370" stroke="#7A5230" stroke-width="2"/>
+          </svg>
+        </div>
+        <span class="mt-2 px-3 py-0.5 rounded-full bg-[#7A5230] text-[#FFFDF7] font-black text-base">廷尉 張釋之</span>
+      </div>
+
+      <!-- 右側：8-bit 對話框 -->
+      <div class="flex-1 w-full flex flex-col gap-3">
+        <!-- 8-bit 對話框 -->
+        <div class="pixel-bubble">
+          <div id="hostDialogue" class="zhuyin-text" data-zy="歡迎來到古代判案所！請先選擇下方的注釋編號練習生字，準備好就能開始升堂判案！"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       主舞台區：一頁一題極簡排版
+       ========================================================= -->
+  <main class="max-w-5xl mx-auto pb-12">
+
+    <!-- 【第零階段：注釋編號總覽選單 (1 ~ 25)】 -->
+    <section id="menuSection" class="wood-card p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b-3 border-[#C9A363]">
+        <div>
+          <div class="text-2xl-zhuyin font-black text-[#B22222]" data-zy="本課注釋（簡化版）選單"></div>
+          <p class="text-lg font-bold text-[#5C3A21] mt-1">請點選任一編號，練習生字筆順與注釋！</p>
+        </div>
+
+        <button onclick="enterStage2()" class="friendly-btn voice-btn px-6">
+          <span class="text-3xl mr-2">⚖️</span>
+          <span class="zhuyin-text" data-zy="進入升堂判案測驗"></span>
+        </button>
+      </div>
+
+      <!-- 1 ~ 25 編號網格 -->
+      <div id="annotationGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- JS 動態生成 25 題注釋卡片 -->
+      </div>
+    </section>
+
+    <!-- 【第一階段：生字筆順與注釋練功房】 -->
+    <section id="stage1Section" class="wood-card p-5 sm:p-8 hidden">
+      <!-- 頂部返回選單 + 題號 + 聽題目按鈕 -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b-3 border-[#C9A363]">
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="backToAnnotationMenu()" class="friendly-btn !min-h-[68px] !px-5 bg-[#FFE8B3]">
+            <span class="text-2xl mr-2">📋</span>
+            <span class="zhuyin-text" data-zy="回注釋選單"></span>
+          </button>
+          <span id="vocabBadge" class="px-4 py-2 rounded-2xl bg-[#7A5230] text-[#FFFDF7] font-black text-xl">
+            注釋 1 / 25
+          </span>
+          <a href="https://stroke-order.learningweb.moe.edu.tw/" target="_blank" rel="noopener noreferrer"
+             class="text-sm sm:text-base underline font-bold text-[#8B2500] hover:text-[#B22222]">
+            📖 教育部筆順學習網
+          </a>
+        </div>
+
+        <!-- 超大「🔊 聽題目」按鈕 -->
+        <button onclick="speakCurrentVocab()" class="friendly-btn voice-btn px-6">
+          <span class="text-3xl mr-2">🔊</span>
+          <span class="zhuyin-text" data-zy="聽生字與注釋"></span>
+        </button>
+      </div>
+
+      <!-- 多字詞切換選擇列（當字詞有兩個字以上時顯示，讓學生點選要練習哪一字） -->
+      <div id="charSelectorBox" class="bg-[#FFF6E0] border-3 border-[#C9A363] rounded-3xl p-4 mb-6 hidden">
+        <div class="text-lg font-black text-[#7A5230] mb-2">👆 點選下方國字，切換練習該字的筆順與個別注釋：</div>
+        <div id="charSelectorButtons" class="flex flex-wrap gap-3">
+          <!-- JS 動態生成單字選擇按鈕 -->
+        </div>
+      </div>
+
+      <!-- 一頁一字核心區：左側筆順互動框 + 右側課文詞語與簡化注釋 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- 左欄：教育部筆順示範與互動手寫區 (5欄) -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="mb-2 text-center">
+            <span id="strokeStatusText" class="inline-block px-4 py-1.5 rounded-full bg-[#FFFDF7] border-2 border-[#8C5E35] font-bold text-lg text-[#5C3A21]">
+              ✨ 請先看筆順，再跟著寫一次！
+            </span>
+          </div>
+
+          <!-- 田字格畫布容器 -->
+          <div class="tian-zi-ge flex items-center justify-center my-2">
+            <div id="hanziWriterTarget"></div>
+          </div>
+
+          <!-- 筆順控制按鈕列 -->
+          <div class="grid grid-cols-2 gap-3 w-full max-w-[340px] mt-4">
+            <button onclick="animateStrokeOrder()" class="friendly-btn !min-h-[75px] !px-3 flex-col text-center bg-[#FFFDF7]">
+              <span class="text-2xl mb-1">▶️</span>
+              <span class="font-black text-lg">示範筆順</span>
+            </button>
+            <button onclick="startStrokeQuiz()" class="friendly-btn !min-h-[75px] !px-3 flex-col text-center bg-[#FFE8B3]">
+              <span class="text-2xl mb-1">✍️</span>
+              <span class="font-black text-lg">重新描寫</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 右欄：大字注音、課文例詞、簡化注釋、圖解圖片 (7欄) -->
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          <!-- 核心生字大字卡 -->
+          <div class="bg-[#FFFDF7] border-3 border-[#8C5E35] rounded-3xl p-5 shadow-sm flex flex-wrap items-center gap-6">
+            <div id="vocabBigChar" class="text-2xl-zhuyin bg-[#F7E5BE] px-6 py-3 rounded-2xl border-2 border-[#B88B4A]">
+              <!-- JS 渲染當前練習單字與右側注音 -->
+            </div>
+            <div class="flex-1">
+              <div class="text-base font-bold text-[#8C5E35] mb-1">【本課注釋字詞】</div>
+              <div id="vocabPhrase" class="text-xl-zhuyin font-black text-[#2B1B12]"></div>
+            </div>
+          </div>
+
+          <!-- 課文出處區塊（顯示該生字詞在課文中的原句出處） -->
+          <div id="vocabSourceBox" class="bg-[#FFFDF7] border-3 border-[#5C7A52] rounded-3xl p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="inline-block px-3 py-1 rounded-xl bg-[#4A6B3E] text-white font-bold text-base">
+                📜 課文出處
+              </div>
+              <button type="button" onclick="speakCurrentSource()" class="px-3 py-1.5 rounded-xl bg-[#EAF3E6] hover:bg-[#D5E8CE] border-2 border-[#5C7A52] text-[#2B4223] font-bold text-base flex items-center gap-1 cursor-pointer">
+                <span>🔊</span>
+                <span>聽課文原句</span>
+              </button>
+            </div>
+            <div id="vocabSourceText" class="zhuyin-text font-bold text-[#2B1B12]"></div>
+          </div>
+
+          <!-- 圖解區塊（若附檔中有圖片如「乘輿」，則顯示在旁邊以利學生理解） -->
+          <div id="vocabIllustrationBox" class="bg-[#FFFDF7] border-3 border-[#D9822B] rounded-3xl p-4 shadow-sm hidden">
+            <div class="inline-block px-3 py-1 rounded-xl bg-[#D9822B] text-white font-bold text-base mb-2">
+              🖼️ 課文圖解
+            </div>
+            <div id="vocabIllustrationContent" class="flex flex-col items-center justify-center bg-[#FFF8E7] rounded-2xl p-3 border-2 border-dashed border-[#E2C07D]">
+              <!-- JS 動態插入圖解 -->
+            </div>
+          </div>
+
+          <!-- 簡化注釋卡 (整句注釋 + 當前選中單字的個別注釋) -->
+          <div class="bg-[#FFF8E7] border-3 border-[#B22222] rounded-3xl p-5 shadow-sm">
+            <div class="inline-block px-3 py-1 rounded-xl bg-[#B22222] text-white font-bold text-base mb-3">
+              📌 整句簡化注釋
+            </div>
+            <div id="vocabMeaning" class="zhuyin-text"></div>
+
+            <!-- 單字個別注釋區（當該字詞有拆字注釋時顯示） -->
+            <div id="vocabSubNoteBox" class="mt-4 pt-4 border-t-2 border-dashed border-[#D6B785] hidden">
+              <div class="inline-block px-3 py-1 rounded-xl bg-[#7A5230] text-white font-bold text-base mb-2">
+                🔍 單字個別注釋
+              </div>
+              <div id="vocabSubNoteText" class="zhuyin-text text-[#2B1B12] font-bold"></div>
+            </div>
+          </div>
+
+          <!-- 上一題 / 下一題導覽按鈕 -->
+          <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button id="prevAnnotationBtn" onclick="navigateAnnotation(-1)" class="friendly-btn justify-center bg-[#FFFDF7]">
+              <span class="text-2xl mr-2">⬅️</span>
+              <span class="zhuyin-text" data-zy="上一題注釋"></span>
+            </button>
+            <button id="nextAnnotationBtn" onclick="navigateAnnotation(1)" class="friendly-btn jade-btn justify-center">
+              <span class="zhuyin-text" data-zy="下一題注釋"></span>
+              <span class="text-2xl ml-2">➡️</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 【第二階段：升堂判案注釋互動測驗（一頁一題）】 -->
+    <section id="stage2Section" class="wood-card p-5 sm:p-8 hidden">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b-3 border-[#C9A363]">
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="backToAnnotationMenu()" class="friendly-btn !min-h-[68px] !px-5 bg-[#FFE8B3]">
+            <span class="text-2xl mr-2">📋</span>
+            <span class="zhuyin-text" data-zy="回注釋選單"></span>
+          </button>
+          <span id="quizBadge" class="px-4 py-2 rounded-2xl bg-[#B22222] text-[#FFFDF7] font-black text-xl">
+            ⚖️ 判案第 1 / 10 題
+          </span>
+          <span id="quizScoreBadge" class="px-4 py-2 rounded-2xl bg-[#FFFDF7] border-2 border-[#8C5E35] text-[#2B1B12] font-black text-xl">
+            目前得分：0 分
+          </span>
+        </div>
+
+        <!-- 超大「🔊 聽題目」按鈕 -->
+        <button onclick="speakCurrentQuiz()" class="friendly-btn voice-btn px-6">
+          <span class="text-3xl mr-2">🔊</span>
+          <span class="zhuyin-text" data-zy="聽題目"></span>
+        </button>
+      </div>
+
+      <!-- 題目區 -->
+      <div class="bg-[#FFFDF7] border-3 border-[#8C5E35] rounded-3xl p-6 mb-6 shadow-sm">
+        <div id="quizPromptText" class="text-xl-zhuyin font-black text-[#2B1B12]"></div>
+      </div>
+
+      <!-- 選項區 -->
+      <div id="quizOptionsContainer" class="flex flex-col">
+        <!-- JS 動態渲染選項按鈕 -->
+      </div>
+    </section>
+
+    <!-- 【第三階段：官位昇遷至廷尉慶祝畫面】 -->
+    <section id="celebrationSection" class="wood-card p-6 sm:p-10 text-center hidden">
+      <div class="inline-block px-6 py-2 rounded-full bg-[#B22222] text-[#FFE4B5] font-black text-xl mb-4 shadow">
+        🎊 聖旨到！功成名就 🎊
+      </div>
+
+      <div class="text-2xl-zhuyin font-black text-[#2B1B12] justify-center my-4" data-zy="恭喜官位昇遷至廷尉！"></div>
+
+      <div id="finalScoreText" class="inline-block px-8 py-4 rounded-3xl bg-[#FFFDF7] border-4 border-[#D9822B] text-3xl sm:text-4xl font-black text-[#B22222] my-4 shadow-md">
+        總分：100 分
+      </div>
+
+      <div class="max-w-2xl mx-auto bg-[#FFF8E7] border-3 border-[#8C5E35] rounded-3xl p-6 my-6">
+        <div class="zhuyin-text justify-center font-bold text-[#2B1B12]" data-zy="你已經精通本課所有生字與簡化注釋，執法公正嚴明，無愧為天下之平！"></div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-4 mt-6">
+        <button onclick="speakFinalCelebration()" class="friendly-btn voice-btn px-8">
+          <span class="text-3xl mr-2">🔊</span>
+          <span class="zhuyin-text" data-zy="聽嘉獎聖旨"></span>
+        </button>
+        <button onclick="restartAll()" class="friendly-btn jade-btn px-8">
+          <span class="text-3xl mr-2">🔄</span>
+          <span class="zhuyin-text" data-zy="再次挑戰"></span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 回饋官印彈窗 (正確.jpg / 錯誤.jpg) -->
+  <div id="feedbackModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+    <div class="wood-card max-w-md w-full p-6 sm:p-8 text-center flex flex-col items-center">
+      <!-- 官印圖片區 -->
+      <div class="w-44 h-44 flex items-center justify-center mb-4 stamp-anim">
+        <img id="feedbackImg" src="正確.jpg" alt="判案結果官印" class="max-w-full max-h-full object-contain rounded-2xl" />
+        <svg id="feedbackFallbackSvg" style="display:none;" viewBox="0 0 140 140" class="w-36 h-36">
+          <circle cx="70" cy="70" r="62" fill="none" stroke="#B22222" stroke-width="8"/>
+          <text id="feedbackSealChar" x="70" y="90" text-anchor="middle" fill="#B22222" font-size="58" font-weight="900" font-family="'Noto Serif TC', serif">判</text>
+        </svg>
+      </div>
+
+      <div id="feedbackTitle" class="text-2xl-zhuyin font-black justify-center mb-3"></div>
+      <div id="feedbackMessage" class="zhuyin-text justify-center font-bold text-[#2B1B12] mb-6"></div>
+
+      <button id="feedbackActionBtn" onclick="closeFeedbackModal()" class="friendly-btn jade-btn w-full justify-center">
+        <span id="feedbackBtnText" class="zhuyin-text"></span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. 完整注音字典與右側直式注音轉換器
+       ========================================================= */
+    const ZHUYIN_DICT = {
+      "張": "ㄓㄤ", "釋": "ㄕˋ", "之": "ㄓ", "判": "ㄆㄢˋ", "案": "ㄢˋ", "記": "ㄐㄧˋ",
+      "歡": "ㄏㄨㄢ", "迎": "ㄧㄥˊ", "來": "ㄌㄞˊ", "到": "ㄉㄠˋ", "古": "ㄍㄨˇ", "所": "ㄙㄨㄛˇ",
+      "請": "ㄑㄧㄥˇ", "先": "ㄒㄧㄢ", "選": "ㄒㄩㄢˇ", "擇": "ㄗㄜˊ", "下": "ㄒㄧㄚˋ", "方": "ㄈㄤ",
+      "的": "ㄉㄜ˙", "注": "ㄓㄨˋ", "編": "ㄅㄧㄢ", "號": "ㄏㄠˋ", "練": "ㄌㄧㄢˋ", "習": "ㄒㄧˊ",
+      "生": "ㄕㄥ", "字": "ㄗˋ", "準": "ㄓㄨㄣˇ", "備": "ㄅㄟˋ", "好": "ㄏㄠˇ", "就": "ㄐㄧㄡˋ",
+      "能": "ㄋㄥˊ", "開": "ㄎㄞ", "始": "ㄕˇ", "升": "ㄕㄥ", "堂": "ㄊㄤˊ", "本": "ㄅㄣˇ",
+      "課": "ㄎㄜˋ", "簡": "ㄐㄧㄢˇ", "化": "ㄏㄨㄚˋ", "版": "ㄅㄢˇ", "單": "ㄉㄢ", "進": "ㄐㄧㄣˋ",
+      "入": "ㄖㄨˋ", "測": "ㄘㄜˋ", "驗": "ㄧㄢˋ", "回": "ㄏㄨㄟˊ", "聽": "ㄊㄧㄥ", "與": "ㄩˇ",
+      "上": "ㄕㄤˋ", "一": "ㄧ", "題": "ㄊㄧˊ", "廷": "ㄊㄧㄥˊ", "尉": "ㄨㄟˋ", "漢": "ㄏㄢˋ",
+      "代": "ㄉㄞˋ", "管": "ㄍㄨㄢˇ", "法": "ㄈㄚˇ", "最": "ㄗㄨㄟˋ", "高": "ㄍㄠ", "官": "ㄍㄨㄢ",
+      "行": "ㄒㄧㄥˊ", "皇": "ㄏㄨㄤˊ", "出": "ㄔㄨ", "巡": "ㄒㄩㄣˊ", "中": "ㄓㄨㄥ", "渭": "ㄨㄟˋ",
+      "橋": "ㄑㄧㄠˊ", "名": "ㄇㄧㄥˊ", "走": "ㄗㄡˇ", "奔": "ㄅㄣ", "跑": "ㄆㄠˇ", "乘": "ㄔㄥˊ",
+      "輿": "ㄩˊ", "君": "ㄐㄩㄣ", "王": "ㄨㄤˊ", "坐": "ㄗㄨㄛˋ", "車": "ㄔㄜ", "屬": "ㄓㄨˇ",
+      "把": "ㄅㄚˇ", "他": "ㄊㄚ", "交": "ㄐㄧㄠ", "給": "ㄍㄟˇ", "囑": "ㄓㄨˇ", "犯": "ㄈㄢˋ",
+      "人": "ㄖㄣˊ", "治": "ㄓˋ", "問": "ㄨㄣˋ", "審": "ㄕㄣˇ", "縣": "ㄒㄧㄢˋ", "民": "ㄇㄧㄣˊ",
+      "此": "ㄘˇ", "為": "ㄨㄟˊ", "自": "ㄗˋ", "稱": "ㄔㄥ", "蹕": "ㄅㄧˋ", "帝": "ㄉㄧˋ",
+      "時": "ㄕˊ", "通": "ㄊㄨㄥ", "制": "ㄓˋ", "隊": "ㄉㄨㄟˋ", "伍": "ㄨˇ", "奏": "ㄗㄡˋ",
+      "當": "ㄉㄤˋ", "向": "ㄒㄧㄤˋ", "報": "ㄅㄠˋ", "告": "ㄍㄠˋ", "決": "ㄐㄩㄝˊ", "結": "ㄐㄧㄝˊ",
+      "果": "ㄍㄨㄛˇ", "吾": "ㄨˊ", "馬": "ㄇㄚˇ", "賴": "ㄌㄞˋ", "柔": "ㄖㄡˊ", "和": "ㄏㄜˊ",
+      "幸": "ㄒㄧㄥˋ", "虧": "ㄎㄨㄟ", "我": "ㄨㄛˇ", "性": "ㄒㄧㄥˋ", "情": "ㄑㄧㄥˊ", "溫": "ㄨㄣ",
+      "順": "ㄕㄨㄣˋ", "引": "ㄧㄣˇ", "申": "ㄕㄣ", "令": "ㄌㄧㄥˋ", "假": "ㄐㄧㄚˇ", "使": "ㄕˇ",
+      "別": "ㄅㄧㄝˊ", "固": "ㄍㄨˋ", "難": "ㄋㄢˊ", "道": "ㄉㄠˋ", "乃": "ㄋㄞˇ", "竟": "ㄐㄧㄥˋ",
+      "然": "ㄖㄢˊ", "天": "ㄊㄧㄢ", "子": "ㄗˇ", "公": "ㄍㄨㄥ", "共": "ㄍㄨㄥˋ", "也": "ㄧㄝˇ",
+      "是": "ㄕˋ", "要": "ㄧㄠˋ", "跟": "ㄍㄣ", "同": "ㄊㄨㄥˊ", "遵": "ㄗㄨㄣ", "守": "ㄕㄡˇ",
+      "其": "ㄑㄧˊ", "那": "ㄋㄚˋ", "個": "ㄍㄜ˙", "候": "ㄏㄡˋ", "正": "ㄓㄥˋ", "立": "ㄌㄧˋ",
+      "誅": "ㄓㄨ", "刻": "ㄎㄜˋ", "殺": "ㄕㄚ", "了": "ㄌㄜ˙", "位": "ㄨㄟˋ", "者": "ㄓㄜˇ",
+      "任": "ㄖㄣˋ", "務": "ㄨˋ", "平": "ㄆㄧㄥˊ", "執": "ㄓˊ", "標": "ㄅㄧㄠ", "準": "ㄓㄨㄣˇ",
+      "傾": "ㄑㄧㄥ", "偏": "ㄆㄧㄢ", "斜": "ㄒㄧㄝˊ", "不": "ㄅㄨˋ", "用": "ㄩㄥˋ", "皆": "ㄐㄧㄝ",
+      "輕": "ㄑㄧㄥ", "重": "ㄓㄨㄥˋ", "都": "ㄉㄡ", "因": "ㄧㄣ", "有": "ㄧㄡˇ", "依": "ㄧ",
+      "罪": "ㄗㄨㄟˋ", "安": "ㄢ", "錯": "ㄘㄨㄛˋ", "手": "ㄕㄡˇ", "足": "ㄗㄨˊ", "將": "ㄐㄧㄤ",
+      "知": "ㄓ", "如": "ㄖㄨˊ", "何": "ㄏㄜˊ", "放": "ㄈㄤˋ", "措": "ㄘㄨㄛˋ", "腳": "ㄐㄧㄠˇ",
+      "哪": "ㄋㄚˇ", "裡": "ㄌㄧˇ", "唯": "ㄨㄟˊ", "表": "ㄅㄧㄠˇ",
+      "示": "ㄕˋ", "希": "ㄒㄧ", "望": "ㄨㄤˋ", "語": "ㄩˇ", "氣": "ㄑㄧˋ", "陛": "ㄅㄧˋ",
+      "對": "ㄉㄨㄟˋ", "敬": "ㄐㄧㄥˋ", "太": "ㄊㄞˋ", "棒": "ㄅㄤˋ", "完": "ㄨㄢˊ", "全": "ㄑㄩㄢˊ",
+      "確": "ㄑㄩㄝˋ", "差": "ㄔㄚ", "點": "ㄉㄧㄢˇ", "喔": "ㄛ", "再": "ㄗㄞˋ",
+      "仔": "ㄗˇ", "細": "ㄒㄧˋ", "看": "ㄎㄢˋ", "吧": "ㄅㄚ˙", "恭": "ㄍㄨㄥ", "喜": "ㄒㄧˇ",
+      "遷": "ㄑㄧㄢ", "至": "ㄓˋ", "你": "ㄋㄧˇ", "已": "ㄧˇ", "經": "ㄐㄧㄥ", "精": "ㄐㄧㄥ",
+      "嚴": "ㄧㄢˊ", "明": "ㄇㄧㄥˊ", "愧": "ㄎㄨㄟˋ", "繼": "ㄐㄧˋ", "續": "ㄒㄩˋ",
+      "重": "ㄔㄨㄥˊ", "次": "ㄘˋ", "挑": "ㄊㄧㄠˇ", "戰": "ㄓㄢˋ", "嘉": "ㄐㄧㄚ",
+      "獎": "ㄐㄧㄤˇ", "寫": "ㄒㄧㄝˇ", "筆": "ㄅㄧˇ", "很": "ㄏㄣˇ", "得": "ㄉㄜˊ", "分": "ㄈㄣ",
+      "指": "ㄓˇ", "意": "ㄧˋ", "思": "ㄙ˙", "面": "ㄇㄧㄢˋ",
+      "句": "ㄐㄩˋ", "括": "ㄍㄨㄚ", "詞": "ㄘˊ", "什": "ㄕㄣˊ",
+      "麼": "ㄇㄜ˙", "答": "ㄉㄚˊ", "誤": "ㄨˋ", "階": "ㄐㄧㄝ",
+      "整": "ㄓㄥˇ", "二": "ㄦˋ", "十": "ㄕˊ", "五": "ㄨˇ", "現": "ㄒㄧㄢˋ", "在": "ㄗㄞˋ",
+      "第": "ㄉㄧˋ", "中": "ㄓㄨㄥ", "切": "ㄑㄧㄝ", "換": "ㄏㄨㄢˋ", "或": "ㄏㄨㄛˋ",
+      "端": "ㄉㄨㄢ", "真": "ㄓㄣ", "目": "ㄇㄨˋ", "出": "ㄔㄨ", "最": "ㄗㄨㄟˋ",
+      "公": "ㄍㄨㄥ", "範": "ㄈㄢˋ", "理": "ㄌㄧˇ", "解": "ㄐㄧㄝˇ", "這": "ㄓㄜˋ",
+      "句": "ㄐㄩˋ", "話": "ㄏㄨㄚˋ", "加": "ㄐㄧㄚ", "油": "ㄧㄡˊ", "審": "ㄕㄣˇ",
+      "以": "ㄧˇ", "後": "ㄏㄡˋ", "律": "ㄌㄩˋ", "守護": "ㄕㄡˇ", "護": "ㄏㄨˋ",
+      "聖": "ㄕㄥˋ", "旨": "ㄓˇ", "無": "ㄨˊ", "官": "ㄍㄨㄢ", "職": "ㄓˊ",
+      "夫": "ㄈㄨ", "負": "ㄈㄨˋ", "責": "ㄗㄜˊ", "匹": "ㄆㄧˇ", "走": "ㄗㄡˇ",
+      "去": "ㄑㄩˋ", "大": "ㄉㄚˋ", "臣": "ㄔㄣˊ", "朝": "ㄔㄠˊ", "百": "ㄅㄞˇ",
+      "姓": "ㄒㄧㄥˋ", "於": "ㄩˊ", "家": "ㄐㄧㄚ", "隨": "ㄙㄨㄟˊ", "宮": "ㄍㄨㄥ",
+      "門": "ㄇㄣˊ", "躲": "ㄉㄨㄛˇ", "藏": "ㄘㄤˊ", "奏": "ㄗㄡˋ", "樂": "ㄩㄝˋ",
+      "音": "ㄧㄣ", "場": "ㄔㄤˇ", "依": "ㄧ", "懶": "ㄌㄢˇ", "惰": "ㄉㄨㄛˋ",
+      "楚": "ㄔㄨˇ", "一": "ㄧ", "而": "ㄦˊ", "聲": "ㄕㄥ", "倒": "ㄉㄠˋ",
+      "水": "ㄕㄨㄟˇ", "做": "ㄗㄨㄛˋ", "事": "ㄕˋ", "過": "ㄍㄨㄛˋ"
+    };
+
+    // 特定詞彙破音字覆寫表
+    const POLYPHONE_CONTEXT = [
+      { word: "屬之廷尉", overrides: { "屬": "ㄓㄨˇ" } },
+      { word: "「屬」", overrides: { "屬": "ㄓㄨˇ" } },
+      { word: "行（隊伍）", overrides: { "行": "ㄏㄤˊ" } },
+      { word: "「行」", overrides: { "行": "ㄏㄤˊ" } },
+      { word: "皆為輕重", overrides: { "為": "ㄨㄟˋ" } },
+      { word: "因為", overrides: { "為": "ㄨㄟˋ" } },
+      { word: "重新", overrides: { "重": "ㄔㄨㄥˊ" } },
+      { word: "音樂", overrides: { "樂": "ㄩㄝˋ" } }
+    ];
+
+    /**
+     * 將純中文字串轉換為「右側直式注音 + 最後韻母右上角聲調」HTML
+     */
+    function formatZhuyinHTML(text, customOverrides = {}) {
+      if (!text) return "";
+      let activeOverrides = { ...customOverrides };
+      POLYPHONE_CONTEXT.forEach(rule => {
+        if (text.includes(rule.word)) {
+          activeOverrides = { ...activeOverrides, ...rule.overrides };
+        }
+      });
+
+      let html = "";
+      for (const ch of text) {
+        const zy = activeOverrides[ch] || ZHUYIN_DICT[ch];
+        if (!zy) {
+          html += `<span class="punct-box">${ch}</span>`;
+          continue;
+        }
+
+        // 解析注音符號與聲調
+        let isNeutral = zy.includes("˙");
+        let toneChar = "";
+        const toneMatch = zy.match(/[ˊˇˋ]/);
+        if (toneMatch) {
+          toneChar = toneMatch[0];
+        }
+        const pureSymbols = zy.replace(/[ˊˇˋ˙]/g, "").split("");
+
+        let bpmfHtml = `<span class="bopomofo-side" aria-hidden="true">`;
+        if (isNeutral) {
+          bpmfHtml += `<span class="tone-neutral">˙</span>`;
+        }
+        pureSymbols.forEach((sym, idx) => {
+          const isLast = idx === pureSymbols.length - 1;
+          bpmfHtml += `<span class="bpmf-symbol-row">${sym}${
+            isLast && toneChar ? `<span class="tone-mark">${toneChar}</span>` : ""
+          }</span>`;
+        });
+        bpmfHtml += `</span>`;
+
+        html += `<span class="char-box"><span class="hanzi">${ch}</span>${bpmfHtml}</span>`;
+      }
+      return html;
+    }
+
+    // 掃描頁面上所有帶有 data-zy 屬性的元素並自動渲染注音
+    function hydrateStaticZhuyin() {
+      document.querySelectorAll("[data-zy]").forEach(el => {
+        const raw = el.getAttribute("data-zy");
+        el.innerHTML = formatZhuyinHTML(raw);
+      });
+    }
+
+    /* =========================================================
+       2. 課程資料：完全依據《L7注釋.docx》1~25 號設計
+       僅列出附檔中明確記載的單字個別注釋，不自行增列
+       ========================================================= */
+    const ANNOTATION_LIST = [
+      {
+        id: 1,
+        word: "廷尉",
+        source: "釋之為廷尉",
+        meaning: "漢代管法的最高官",
+        hasIllustration: true,
+        illustrationSrc: "1生字詞_廷尉.jpeg",
+        charDetails: {
+          "廷": { zhuyin: "ㄊㄧㄥˊ" },
+          "尉": { zhuyin: "ㄨㄟˋ" }
+        }
+      },
+      {
+        id: 2,
+        word: "上行",
+        source: "「上行」，出中渭橋",
+        meaning: "皇上出巡",
+        hasIllustration: true,
+        illustrationSrc: "2生字詞_上行.jpeg",
+        charDetails: {
+          "上": {
+            zhuyin: "ㄕㄤˋ",
+            note: "上：皇上",
+            illustrationSrc: "2生字詞_上行_上.jpeg"
+          },
+          "行": {
+            zhuyin: "ㄒㄧㄥˊ",
+            note: "行：出巡",
+            illustrationSrc: "1生字詞_上行_行.jpeg"
+          }
+        }
+      },
+      {
+        id: 3,
+        word: "中渭橋",
+        source: "「上行」，出中渭橋",
+        meaning: "橋的名字",
+        charDetails: {
+          "中": { zhuyin: "ㄓㄨㄥ" },
+          "渭": { zhuyin: "ㄨㄟˋ" },
+          "橋": { zhuyin: "ㄑㄧㄠˊ" }
+        }
+      },
+      {
+        id: 4,
+        word: "走",
+        source: "有一人從橋下「走」出",
+        meaning: "跑",
+        hasIllustration: true,
+        illustrationSrc: "4生字詞_走.jpeg",
+        charDetails: {
+          "走": { zhuyin: "ㄗㄡˇ" }
+        }
+      },
+      {
+        id: 5,
+        word: "乘輿",
+        source: "「乘輿」馬驚",
+        meaning: "君王坐的車",
+        hasIllustration: true,
+        illustrationSrc: "5生字詞_乘輿.jpeg",
+        charDetails: {
+          "乘": { zhuyin: "ㄔㄥˊ" },
+          "輿": { zhuyin: "ㄩˊ" }
+        }
+      },
+      {
+        id: 6,
+        word: "屬之廷尉",
+        source: "於是使騎捕，「屬之廷尉」",
+        meaning: "把他交給廷尉",
+        hasIllustration: true,
+        illustrationSrc: "6屬之廷尉.jpeg",
+        charDetails: {
+          "屬": {
+            zhuyin: "ㄓㄨˇ",
+            note: "屬：交給。　通同字：囑",
+            illustrationSrc: "6屬之廷尉.jpeg"
+          },
+          "之": {
+            zhuyin: "ㄓ",
+            note: "之：指犯人。",
+            illustrationSrc: "6生字詞_屬之廷尉_之.jpeg"
+          },
+          "廷": { zhuyin: "ㄊㄧㄥˊ" },
+          "尉": { zhuyin: "ㄨㄟˋ" }
+        }
+      },
+      {
+        id: 7,
+        word: "治問",
+        source: "釋之「治問」",
+        meaning: "審問",
+        hasIllustration: true,
+        illustrationSrc: "7生字詞_治問.png",
+        charDetails: {
+          "治": { zhuyin: "ㄓˋ" },
+          "問": { zhuyin: "ㄨㄣˋ" }
+        }
+      },
+      {
+        id: 8,
+        word: "縣人",
+        source: "「縣人」來",
+        meaning: "縣民，此為犯人的自稱。",
+        hasIllustration: true,
+        illustrationSrc: "6生字詞_屬之廷尉_之.jpeg",
+        charDetails: {
+          "縣": { zhuyin: "ㄒㄧㄢˋ" },
+          "人": { zhuyin: "ㄖㄣˊ" }
+        }
+      },
+      {
+        id: 9,
+        word: "蹕",
+        source: "縣人來，聞「蹕」",
+        meaning: "帝王出巡時的交通管制",
+        hasIllustration: true,
+        illustrationSrc: "9生字詞_蹕.png",
+        charDetails: {
+          "蹕": { zhuyin: "ㄅㄧˋ" }
+        }
+      },
+      {
+        id: 10,
+        word: "行",
+        source: "以為行「已」過",
+        meaning: "隊伍",
+        charDetails: {
+          "行": { zhuyin: "ㄏㄤˊ" }
+        }
+      },
+      {
+        id: 11,
+        word: "奏當",
+        source: "廷尉「奏當」",
+        meaning: "向皇上報告判決結果",
+        hasIllustration: true,
+        illustrationSrc: "11生字詞_奏當.jpeg",
+        charDetails: {
+          "奏": {
+            zhuyin: "ㄗㄡˋ",
+            illustrationSrc: "11生字詞_奏當.jpeg"
+          },
+          "當": {
+            zhuyin: "ㄉㄤˋ",
+            note: "當：判決",
+            illustrationSrc: "11生字詞_奏當_當.jpeg"
+          }
+        }
+      },
+      {
+        id: 12,
+        word: "吾馬賴柔和",
+        source: "此人親驚吾馬，「吾馬賴柔和」",
+        meaning: "幸虧我的馬性情溫順",
+        charDetails: {
+          "吾": { zhuyin: "ㄨˊ" },
+          "馬": { zhuyin: "ㄇㄚˇ" },
+          "賴": { zhuyin: "ㄌㄞˋ", note: "賴：幸虧" },
+          "柔": { zhuyin: "ㄖㄡˊ" },
+          "和": { zhuyin: "ㄏㄜˊ" }
+        }
+      },
+      {
+        id: 13,
+        word: "令他馬",
+        source: "「令他馬」，固不敗傷我乎",
+        meaning: "假使別的馬",
+        charDetails: {
+          "令": { zhuyin: "ㄌㄧㄥˋ", note: "令：假使" },
+          "他": { zhuyin: "ㄊㄚ" },
+          "馬": { zhuyin: "ㄇㄚˇ" }
+        }
+      },
+      {
+        id: 14,
+        word: "固",
+        source: "「固」不敗傷我乎",
+        meaning: "難道",
+        charDetails: {
+          "固": { zhuyin: "ㄍㄨˋ" }
+        }
+      },
+      {
+        id: 15,
+        word: "乃",
+        source: "廷尉「乃」當之罰金",
+        meaning: "竟然",
+        charDetails: {
+          "乃": { zhuyin: "ㄋㄞˇ" }
+        }
+      },
+      {
+        id: 16,
+        word: "天子所與天下公共也",
+        source: "法者，「天子所與天下公共也」",
+        meaning: "是天子要跟天下人共同遵守的",
+        hasIllustration: true,
+        illustrationSrc: "16生自詞_天子所與天下公共也.jpeg",
+        charDetails: {
+          "天": { zhuyin: "ㄊㄧㄢ" },
+          "子": { zhuyin: "ㄗˇ" },
+          "所": { zhuyin: "ㄙㄨㄛˇ" },
+          "與": { zhuyin: "ㄩˇ" },
+          "下": { zhuyin: "ㄒㄧㄚˋ" },
+          "公": { zhuyin: "ㄍㄨㄥ" },
+          "共": { zhuyin: "ㄍㄨㄥˋ" },
+          "也": { zhuyin: "ㄧㄝˇ" }
+        }
+      },
+      {
+        id: 17,
+        word: "方其時",
+        source: "且「方其時」",
+        meaning: "當那個時候",
+        charDetails: {
+          "方": { zhuyin: "ㄈㄤ", note: "方：正當" },
+          "其": { zhuyin: "ㄑㄧˊ" },
+          "時": { zhuyin: "ㄕˊ" }
+        }
+      },
+      {
+        id: 18,
+        word: "立誅之",
+        source: "上使「立誅之」則已",
+        meaning: "立刻殺了他",
+        charDetails: {
+          "立": { zhuyin: "ㄌㄧˋ" },
+          "誅": {
+            zhuyin: "ㄓㄨ",
+            note: "誅：殺",
+            illustrationSrc: "18生字詞_立誅之_誅.png"
+          },
+          "之": { zhuyin: "ㄓ" }
+        }
+      },
+      {
+        id: 19,
+        word: "下",
+        source: "今既「下」廷尉",
+        meaning: "上位者給下位者任務",
+        hasIllustration: true,
+        illustrationSrc: "19生字詞_下.jpeg",
+        charDetails: {
+          "下": { zhuyin: "ㄒㄧㄚˋ" }
+        }
+      },
+      {
+        id: 20,
+        word: "天下之平",
+        source: "廷尉，「天下之平」也",
+        meaning: "天下執法的標準",
+        hasIllustration: true,
+        illustrationSrc: "20生字詞_天下之平.jpeg",
+        charDetails: {
+          "天": { zhuyin: "ㄊㄧㄢ" },
+          "下": { zhuyin: "ㄒㄧㄚˋ" },
+          "之": { zhuyin: "ㄓ" },
+          "平": { zhuyin: "ㄆㄧㄥˊ", note: "平：標準" }
+        }
+      },
+      {
+        id: 21,
+        word: "傾",
+        source: "一「傾」而天下用法皆為輕重",
+        meaning: "偏斜不正",
+        hasIllustration: true,
+        illustrationSrc: "21生字詞_傾.jpeg",
+        charDetails: {
+          "傾": { zhuyin: "ㄑㄧㄥ" }
+        }
+      },
+      {
+        id: 22,
+        word: "用法皆為輕重",
+        source: "天下用法皆為輕重",
+        meaning: "執法都因此有輕有重",
+        charDetails: {
+          "用": { zhuyin: "ㄩㄥˋ", note: "用法：依法判罪" },
+          "法": { zhuyin: "ㄈㄚˇ", note: "用法：依法判罪" },
+          "皆": { zhuyin: "ㄐㄧㄝ" },
+          "為": { zhuyin: "ㄨㄟˋ", note: "為：因為" },
+          "輕": { zhuyin: "ㄑㄧㄥ" },
+          "重": { zhuyin: "ㄓㄨㄥˋ" }
+        }
+      },
+      {
+        id: 23,
+        word: "民安所錯其手足",
+        source: "一傾而天下用法皆為輕重，民安所錯其手足",
+        meaning: "人民將不知如何是好",
+        hasIllustration: true,
+        illustrationSrc: "23生字詞_民安所錯其手足.jpeg",
+        charDetails: {
+          "民": { zhuyin: "ㄇㄧㄣˊ" },
+          "安": { zhuyin: "ㄢ", note: "安所：哪裡" },
+          "所": { zhuyin: "ㄙㄨㄛˇ", note: "安所：哪裡" },
+          "錯": { zhuyin: "ㄘㄨㄛˋ", note: "錯：安放　通：措" },
+          "其": { zhuyin: "ㄑㄧˊ" },
+          "手": { zhuyin: "ㄕㄡˇ" },
+          "足": { zhuyin: "ㄗㄨˊ" }
+        }
+      },
+      {
+        id: 24,
+        word: "唯",
+        source: "唯陛下察之",
+        meaning: "表示希望的語氣",
+        charDetails: {
+          "唯": { zhuyin: "ㄨㄟˊ" }
+        }
+      },
+      {
+        id: 25,
+        word: "陛下",
+        source: "唯陛下察之",
+        meaning: "對帝王的敬稱",
+        charDetails: {
+          "陛": { zhuyin: "ㄅㄧˋ" },
+          "下": { zhuyin: "ㄒㄧㄚˋ" }
+        }
+      }
+    ];
+
+    // 10 道升堂判案注釋測驗題（嚴格對照上課講義簡化注釋，每題 3 個大選項防認知超載）
+    const QUIZ_LIST = [
+      {
+        prompt: "「廷尉」是什麼官職？",
+        speakText: "第一題：廷尉，是什麼官職？",
+        options: [
+          "漢代管法的最高官",
+          "皇上出巡時的車夫",
+          "負責管理馬匹的官"
+        ],
+        answerIndex: 0
+      },
+      {
+        prompt: "「上行出中渭橋」的「上行」是什麼意思？",
+        speakText: "第二題：上行出中渭橋的「上行」，是什麼意思？",
+        options: [
+          "皇上出巡",
+          "向上走去",
+          "大臣上朝"
+        ],
+        answerIndex: 0
+      },
+      {
+        prompt: "「乘輿」指的是什麼？",
+        speakText: "第三題：乘輿，指的是什麼？",
+        options: [
+          "君王坐的車",
+          "百姓走的橋",
+          "犯人坐的車"
+        ],
+        answerIndex: 0
+      },
+      {
+        prompt: "「屬之廷尉」的「屬」是什麼意思？",
+        speakText: "第四題：屬之廷尉的「屬」，是什麼意思？",
+        options: [
+          "通「囑」，交給的意思",
+          "屬於廷尉的家人",
+          "跟隨在皇上後面"
+        ],
+        answerIndex: 0
+      },
+      {
+        prompt: "「犯蹕」的「蹕」是什麼意思？",
+        speakText: "第五題：犯蹕的「蹕」，是什麼意思？",
+        options: [
+          "帝王出巡時的交通管制",
+          "皇宮裡的大門",
+          "犯人躲藏的橋下"
+        ],
+        answerIndex: 0
+      },
+      {
+        prompt: "張釋之「奏當」，「奏當」是什麼意思？",
+        speakText: "第六題：張釋之奏當，「奏當」是什麼意思？",
+        options: [
+          "向皇上報告判決結果",
+          "在朝廷上演奏音樂",
+          "當場把犯人放走"
+        ],
+        answerIndex: 0
+      },
+      {
+        prompt: "「吾馬賴柔和」的「賴」是什麼意思？",
+        speakText: "第七題：吾馬賴柔和的「賴」，是什麼意思？",
+        options: [
+          "幸虧",
+          "依賴",
+          "懶惰"
+        ],
+        answerIndex: 0
+      },
+      {
+        prompt: "「方其時，上使立誅之」的「立誅之」是什麼意思？",
+        speakText: "第八題：方其時，上使立誅之的「立誅之」，是什麼意思？",
+        options: [
+          "立刻殺了他",
+          "立刻放了他",
+          "立刻問清楚"
+        ],
+        answerIndex: 0
+      },
+      {
+        prompt: "「廷尉，天下之平也，一傾而天下用法皆為輕重」的「傾」是什麼意思？",
+        speakText: "第九題：廷尉，天下之平也，一傾而天下用法皆為輕重的「傾」，是什麼意思？",
+        options: [
+          "偏斜不正",
+          "傾聽聲音",
+          "倒出水來"
+        ],
+        answerIndex: 0
+      },
+      {
+        prompt: "「民安所錯其手足」的「錯」是什麼意思？",
+        speakText: "第十題：民安所錯其手足的「錯」，是什麼意思？",
+        options: [
+          "通「措」，安放的意思",
+          "做錯事情的意思",
+          "交錯走過的意思"
+        ],
+        answerIndex: 0
+      }
+    ];
+
+    /* =========================================================
+       3. 應用程式狀態管理
+       ========================================================= */
+    let currentStage = 0; // 0 = 注釋編號選單, 1 = 練字練習頁, 2 = 升堂判案測驗, 3 = 昇遷慶祝
+    let currentAnnotationIdx = 0;
+    let selectedCharIndex = 0; // 當前多字詞中選取第幾個字
+    let writerInstance = null;
+
+    let currentQuizIdx = 0;
+    let solvedQuizzes = new Array(10).fill(false);
+    let quizScore = 0;
+    let firstTryFlags = new Array(10).fill(true);
+
+    let showZhuyin = false; // 頁面預設不顯示注音
+    let modalNextAction = null;
+    let currentUtterance = null; // 保留參照避免瀏覽器垃圾回收中斷語音
+
+    /* =========================================================
+       4. Web Audio API 清脆音效合成器 (無需外部音檔)
+       ========================================================= */
+    const AudioEngine = {
+      ctx: null,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === "suspended") {
+          this.ctx.resume();
+        }
+      },
+      // 清脆叮咚歡呼聲 (答對 / 練完一字)
+      playDingDong() {
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
+          notes.forEach((freq, i) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + i * 0.11);
+            gain.gain.setValueAtTime(0.001, now + i * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.28, now + i * 0.11 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.45);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now + i * 0.11);
+            osc.stop(now + i * 0.11 + 0.48);
+          });
+        } catch (e) {}
+      },
+      // 溫柔木魚低音提示 (答錯鼓勵重選)
+      playGentleTap() {
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(165, now + 0.25);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } catch (e) {}
+      },
+      // 官位昇遷慶祝鐘鼓齊鳴
+      playFanfare() {
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          const melody = [
+            { f: 523.25, t: 0, d: 0.18 },
+            { f: 523.25, t: 0.2, d: 0.18 },
+            { f: 659.25, t: 0.4, d: 0.22 },
+            { f: 783.99, t: 0.65, d: 0.25 },
+            { f: 1046.5, t: 0.95, d: 0.65 }
+          ];
+          melody.forEach(n => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(n.f, now + n.t);
+            gain.gain.setValueAtTime(0.01, now + n.t);
+            gain.gain.exponentialRampToValueAtTime(0.3, now + n.t + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now + n.t);
+            osc.stop(now + n.t + n.d + 0.05);
+          });
+        } catch (e) {}
+      }
+    };
+
+    /* =========================================================
+       5. Web Speech API 語音朗讀 (zh-TW, rate = 0.8)
+       ========================================================= */
+    function getPreferredTwVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return null;
+      return (
+        voices.find(v => v.lang === "zh-TW" && (v.name.includes("Google") || v.name.includes("Meijia") || v.name.includes("HsiaoChen"))) ||
+        voices.find(v => v.lang === "zh-TW") ||
+        voices.find(v => v.lang.toLowerCase().includes("zh")) ||
+        null
+      );
+    }
+
+    if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = getPreferredTwVoice;
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window) || !text) return;
+      try {
+        // 先解除可能暫停的語音引擎並清空舊佇列
+        window.speechSynthesis.resume();
+        window.speechSynthesis.cancel();
+
+        // 略微延遲 60ms 呼叫 speak，避免部分瀏覽器在 cancel() 後立即 speak() 導致無聲的 Bug
+        setTimeout(() => {
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "zh-TW";
+          utter.rate = 0.8; // 專為資源班學生調整的清晰放慢語速
+          utter.pitch = 1.02;
+          utter.volume = 1.0;
+
+          const twVoice = getPreferredTwVoice();
+          if (twVoice) {
+            utter.voice = twVoice;
+          }
+
+          currentUtterance = utter;
+          utter.onend = () => {
+            currentUtterance = null;
+          };
+          utter.onerror = () => {
+            currentUtterance = null;
+          };
+
+          window.speechSynthesis.speak(utter);
+        }, 60);
+      } catch (e) {
+        console.warn("語音朗讀發生例外:", e);
+      }
+    }
+
+    function speakCurrentVocab() {
+      const item = ANNOTATION_LIST[currentAnnotationIdx];
+      if (!item) return;
+
+      // 1. 語音部份只需要唸「生字詞」與「其注釋」即可
+      let spokenWord = item.word;
+      let spokenMeaning = item.meaning;
+
+      // 2. 破音字語音校正：確保第 6 題「屬之廷尉」的「屬」讀音為「ㄓㄨˇ」（透過同音字引導 TTS 引擎）
+      if (item.id === 6 || spokenWord.includes("屬之廷尉")) {
+        spokenWord = spokenWord.replace(/屬/g, "主");
+      }
+      if (item.id === 10) {
+        spokenWord = "行"; // 隊伍義，語音念 ㄏㄤˊ（可用「航」引導 TTS 念二聲）
+        spokenWord = "航";
+      }
+      if (item.id === 22) {
+        spokenWord = spokenWord.replace(/為/g, "位");
+      }
+
+      const speech = `${spokenWord}。${spokenMeaning}`;
+      speakText(speech);
+    }
+
+    function speakCurrentSource() {
+      const item = ANNOTATION_LIST[currentAnnotationIdx];
+      if (!item || !item.source) return;
+      let spokenSource = item.source;
+      if (item.id === 6 || spokenSource.includes("屬之廷尉")) {
+        spokenSource = spokenSource.replace(/屬/g, "主");
+      }
+      if (item.id === 10) {
+        spokenSource = spokenSource.replace(/以為行已過/g, "以為航已過");
+      }
+      if (item.id === 22) {
+        spokenSource = spokenSource.replace(/皆為輕重/g, "皆位輕重");
+      }
+      speakText(spokenSource);
+    }
+
+    function speakCurrentQuiz() {
+      const q = QUIZ_LIST[currentQuizIdx];
+      // 測驗題語音同樣校正「屬之廷尉」的「屬」讀音為「ㄓㄨˇ」
+      const fixedPrompt = q.speakText.replace(/屬之廷尉的「屬」/g, "主之廷尉的「主」");
+      const speech = `${fixedPrompt} 選項一：${q.options[0]}。選項二：${q.options[1]}。選項三：${q.options[2]}。`;
+      speakText(speech);
+    }
+
+    function speakCurrentQuiz() {
+      const q = QUIZ_LIST[currentQuizIdx];
+      const speech = `${q.speakText} 選項一：${q.options[0]}。選項二：${q.options[1]}。選項三：${q.options[2]}。`;
+      speakText(speech);
+    }
+
+    function speakFinalCelebration() {
+      speakText(`恭喜你！官位昇遷至廷尉！總分是${quizScore}分！你已經完全精通張釋之執法的生字與注釋，不愧是天下之平！`);
+    }
+
+    /* =========================================================
+       6. 張釋之對話框與注釋編號選單渲染
+       ========================================================= */
+    function setHostDialogue(text) {
+      const el = document.getElementById("hostDialogue");
+      el.innerHTML = formatZhuyinHTML(text);
+    }
+
+    /**
+     * 渲染 1 ~ 25 號注釋總覽選單
+     */
+    function renderAnnotationMenu() {
+      const grid = document.getElementById("annotationGrid");
+      grid.innerHTML = "";
+
+      ANNOTATION_LIST.forEach((item, idx) => {
+        const labelWord = item.displayWord || item.word;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "friendly-btn w-full justify-start gap-3 !p-4 bg-[#FFFDF7] hover:bg-[#FFF2D1]";
+        btn.onclick = () => openAnnotationDetail(idx);
+
+        // 取得第一個字或該詞的破音字覆寫，確保「屬之廷尉」的「屬」顯示「ㄓㄨˇ」
+        const overrides = {};
+        Object.entries(item.charDetails).forEach(([ch, info]) => {
+          overrides[ch] = info.zhuyin;
+        });
+
+        btn.innerHTML = `
+          <span class="flex-shrink-0 w-12 h-12 rounded-2xl bg-[#B22222] text-[#FFFDF7] font-black text-2xl flex items-center justify-center shadow">
+            ${item.id}
+          </span>
+          <div class="flex-1 text-left overflow-hidden">
+            <div class="zhuyin-text font-black text-[#2B1B12]">${formatZhuyinHTML(labelWord, overrides)}</div>
+            <div class="text-base font-bold text-[#7A5230] truncate mt-1">${item.meaning}</div>
+          </div>
+          ${item.hasIllustration ? `<span class="text-2xl flex-shrink-0" title="含圖解">🖼️</span>` : ""}
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function backToAnnotationMenu() {
+      currentStage = 0;
+      document.getElementById("stage1Section").classList.add("hidden");
+      document.getElementById("stage2Section").classList.add("hidden");
+      document.getElementById("celebrationSection").classList.add("hidden");
+      document.getElementById("menuSection").classList.remove("hidden");
+      document.getElementById("switchStageBtn").textContent = "進入判案測驗";
+      setHostDialogue("請點選注釋編號（一到二十五），開始練習生字筆順與注釋！");
+    }
+
+    function openAnnotationDetail(idx) {
+      currentStage = 1;
+      currentAnnotationIdx = idx;
+      selectedCharIndex = 0;
+      document.getElementById("menuSection").classList.add("hidden");
+      document.getElementById("stage2Section").classList.add("hidden");
+      document.getElementById("celebrationSection").classList.add("hidden");
+      document.getElementById("stage1Section").classList.remove("hidden");
+      document.getElementById("switchStageBtn").textContent = "回注釋選單";
+      renderVocabPage();
+    }
+
+    function navigateAnnotation(delta) {
+      const nextIdx = (currentAnnotationIdx + delta + ANNOTATION_LIST.length) % ANNOTATION_LIST.length;
+      openAnnotationDetail(nextIdx);
+    }
+
+    /* =========================================================
+       7. 第一階段：生字筆順練習渲染與 HanziWriter 整合
+       ========================================================= */
+    let fallbackCanvasCtx = null;
+    let isFallbackMode = false;
+
+    /**
+     * 直接顯示使用者提供的原始圖解圖片（支援單字專屬圖解切換，若線上預覽環境無法讀取本機檔案，則顯示友善圖解提示）
+     */
+    function getIllustrationHTML(item, activeDetail) {
+      const imgSrc = (activeDetail && activeDetail.illustrationSrc) || item.illustrationSrc || "生字詞_乘輿.png";
+      return `
+        <div class="w-full flex flex-col items-center">
+          <img
+            src="${imgSrc}"
+            alt="${item.word} 圖解"
+            class="max-h-64 w-auto object-contain rounded-xl shadow-sm"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div style="display:none;" class="flex-col items-center justify-center p-4 text-center">
+            <div class="text-6xl mb-2">${item.id === 1 ? "⚖️👨‍⚖️" : "🐎👑"}</div>
+            <div class="font-black text-xl text-[#7A5230]">【${item.word}】圖解已綁定</div>
+            <div class="text-base font-bold text-[#8C5E35] mt-1">
+              圖檔名稱：<code class="bg-[#F1D8A0] px-2 py-0.5 rounded">${imgSrc}</code>
+            </div>
+            <div class="text-sm text-[#5C3A21] mt-1">
+              （線上預覽無法直接讀取本機圖檔，將網頁下載並與圖片放同資料夾即可顯示原圖）
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderVocabPage() {
+      const item = ANNOTATION_LIST[currentAnnotationIdx];
+      const chars = Array.from(item.word);
+      if (selectedCharIndex >= chars.length) selectedCharIndex = 0;
+
+      const activeChar = chars[selectedCharIndex];
+      const activeDetail = item.charDetails[activeChar] || {
+        zhuyin: ZHUYIN_DICT[activeChar] || ""
+      };
+
+      // 構建該題的破音字覆寫表
+      const wordOverrides = {};
+      Object.entries(item.charDetails).forEach(([ch, info]) => {
+        wordOverrides[ch] = info.zhuyin;
+      });
+
+      document.getElementById("vocabBadge").textContent = `注釋 ${item.id} / ${ANNOTATION_LIST.length}`;
+
+      // 渲染多字詞拆字選擇按鈕（兩個字以上時可點選要練習哪一字）
+      const selectorBox = document.getElementById("charSelectorBox");
+      const selectorBtns = document.getElementById("charSelectorButtons");
+      if (chars.length >= 2) {
+        selectorBox.classList.remove("hidden");
+        selectorBtns.innerHTML = "";
+        chars.forEach((ch, cIdx) => {
+          const isSelected = cIdx === selectedCharIndex;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `friendly-btn !min-h-[75px] !px-5 transition ${
+            isSelected
+              ? "!bg-[#B22222] !text-[#FFFDF7] !border-[#6E1111] ring-4 ring-[#F5C563]"
+              : "bg-[#FFFDF7] hover:bg-[#FFF2D6]"
+          }`;
+          btn.onclick = () => {
+            selectedCharIndex = cIdx;
+            renderVocabPage();
+          };
+          const charZyMap = { [ch]: (item.charDetails[ch]?.zhuyin || ZHUYIN_DICT[ch]) };
+          btn.innerHTML = `<span class="zhuyin-text ${isSelected ? "[&_.hanzi]:!text-white [&_.bopomofo-side]:!text-[#FFE4B5] [&_.tone-mark]:!text-[#FFE4B5]" : ""}">${formatZhuyinHTML(ch, charZyMap)}</span>`;
+          selectorBtns.appendChild(btn);
+        });
+      } else {
+        selectorBox.classList.add("hidden");
+      }
+
+      // 渲染左側大字卡與整詞
+      const singleCharOverride = { [activeChar]: activeDetail.zhuyin };
+      document.getElementById("vocabBigChar").innerHTML = formatZhuyinHTML(activeChar, singleCharOverride);
+      document.getElementById("vocabPhrase").innerHTML = formatZhuyinHTML(item.displayWord || item.word, wordOverrides);
+
+      // 渲染課文出處
+      const sourceBox = document.getElementById("vocabSourceBox");
+      const sourceTextEl = document.getElementById("vocabSourceText");
+      if (item.source) {
+        sourceBox.classList.remove("hidden");
+        sourceTextEl.innerHTML = formatZhuyinHTML(item.source, wordOverrides);
+      } else {
+        sourceBox.classList.add("hidden");
+        sourceTextEl.innerHTML = "";
+      }
+
+      // 渲染圖解（完全使用使用者提供的原圖，不轉換風格，並支援單字專屬圖解切換）
+      const illusBox = document.getElementById("vocabIllustrationBox");
+      const illusContent = document.getElementById("vocabIllustrationContent");
+      if (item.hasIllustration || (activeDetail && activeDetail.illustrationSrc)) {
+        illusBox.classList.remove("hidden");
+        illusContent.innerHTML = getIllustrationHTML(item, activeDetail);
+      } else {
+        illusBox.classList.add("hidden");
+        illusContent.innerHTML = "";
+      }
+
+      // 渲染整句注釋 + 僅在附檔有明確列出單字個別注釋時才顯示該區塊
+      document.getElementById("vocabMeaning").innerHTML = formatZhuyinHTML(item.meaning, wordOverrides);
+
+      const subNoteBox = document.getElementById("vocabSubNoteBox");
+      const subNoteText = document.getElementById("vocabSubNoteText");
+      if (activeDetail && activeDetail.note) {
+        subNoteBox.classList.remove("hidden");
+        subNoteText.innerHTML = formatZhuyinHTML(activeDetail.note, singleCharOverride);
+      } else {
+        subNoteBox.classList.add("hidden");
+        subNoteText.innerHTML = "";
+      }
+
+      document.getElementById("strokeStatusText").textContent = "✨ 請先看筆順，再跟著寫一次！";
+      setHostDialogue(`現在練習注釋第${item.id}題「${item.word}」中的「${activeChar}」字！`);
+
+      initHanziWriter(activeChar);
+    }
+
+    /**
+     * 啟動田字格自由描紅畫布（當罕見字如「蹕」不在 CDN 字庫時的無縫備援）
+     */
+    function activateFallbackTracingPad(character) {
+      isFallbackMode = true;
+      writerInstance = null;
+      const target = document.getElementById("hanziWriterTarget");
+      target.innerHTML = `
+        <div class="relative w-[260px] h-[260px] flex items-center justify-center select-none">
+          <div style="font-family: 'Noto Serif TC', serif; font-size: 195px; font-weight: 900; color: rgba(180, 150, 110, 0.35); line-height: 1; pointer-events: none;">
+            ${character}
+          </div>
+          <canvas id="fallbackTraceCanvas" width="260" height="260" class="absolute inset-0 cursor-crosshair touch-none"></canvas>
+        </div>
+      `;
+
+      document.getElementById("strokeStatusText").textContent = "✍️ 自由描紅模式：請在田字格上描寫生字！";
+
+      const canvas = document.getElementById("fallbackTraceCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 14;
+      ctx.strokeStyle = "#B22222";
+      fallbackCanvasCtx = ctx;
+
+      let drawing = false;
+      let strokeCount = 0;
+
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      };
+
+      const startDraw = (e) => {
+        e.preventDefault();
+        drawing = true;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      };
+
+      const moveDraw = (e) => {
+        if (!drawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      };
+
+      const endDraw = () => {
+        if (!drawing) return;
+        drawing = false;
+        strokeCount++;
+        if (strokeCount >= 3) {
+          document.getElementById("strokeStatusText").textContent = "🎉 描寫得很認真！練好後可領取玉印喔！";
+        }
+      };
+
+      canvas.addEventListener("mousedown", startDraw);
+      canvas.addEventListener("mousemove", moveDraw);
+      window.addEventListener("mouseup", endDraw);
+
+      canvas.addEventListener("touchstart", startDraw, { passive: false });
+      canvas.addEventListener("touchmove", moveDraw, { passive: false });
+      canvas.addEventListener("touchend", endDraw);
+    }
+
+    function initHanziWriter(character) {
+      isFallbackMode = false;
+      fallbackCanvasCtx = null;
+      const target = document.getElementById("hanziWriterTarget");
+      target.innerHTML = "";
+
+      if (typeof HanziWriter === "undefined") {
+        activateFallbackTracingPad(character);
+        return;
+      }
+
+      try {
+        writerInstance = HanziWriter.create("hanziWriterTarget", character, {
+          width: 260,
+          height: 260,
+          padding: 12,
+          showOutline: true,
+          strokeAnimationSpeed: 0.85,
+          delayBetweenStrokes: 260,
+          strokeColor: "#2B1B12",
+          radicalColor: "#B22222",
+          outlineColor: "#D6C3A5",
+          drawingColor: "#B22222",
+          drawingWidth: 26,
+          showHintAfterMisses: 2,
+          highlightOnComplete: true,
+          // 自訂字庫載入器：捕捉罕見字（如「蹕」）的 404 錯誤，避免 UnhandledPromiseRejection
+          charDataLoader: function (char, onComplete, onError) {
+            fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/${encodeURIComponent(char)}.json`)
+              .then(res => {
+                if (!res.ok) throw new Error("Char not found");
+                return res.json();
+              })
+              .then(data => onComplete(data))
+              .catch(err => {
+                activateFallbackTracingPad(char);
+                if (typeof onError === "function") onError(err);
+              });
+          },
+          onLoadCharDataError: function () {
+            activateFallbackTracingPad(character);
+          }
+        });
+
+        // 自動先播放一次筆順示範，播放完畢自動進入互動描寫模式
+        writerInstance.animateCharacter({
+          onComplete: function () {
+            if (!isFallbackMode) startStrokeQuiz();
+          }
+        });
+      } catch (err) {
+        activateFallbackTracingPad(character);
+      }
+    }
+
+    function animateStrokeOrder() {
+      if (isFallbackMode) {
+        const item = ANNOTATION_LIST[currentAnnotationIdx];
+        const chars = Array.from(item.word);
+        const activeChar = chars[selectedCharIndex] || chars[0];
+        document.getElementById("strokeStatusText").textContent = "🔊 已為您朗讀生字筆畫提示！";
+        speakText(`${activeChar}，請在田字格中從左到右、由上到下描寫練習。`);
+        return;
+      }
+      if (!writerInstance) return;
+      document.getElementById("strokeStatusText").textContent = "👀 正在示範正確筆順...";
+      writerInstance.animateCharacter({
+        onComplete: function () {
+          startStrokeQuiz();
+        }
+      });
+    }
+
+    function startStrokeQuiz() {
+      if (isFallbackMode) {
+        if (fallbackCanvasCtx) {
+          fallbackCanvasCtx.clearRect(0, 0, 260, 260);
+        }
+        document.getElementById("strokeStatusText").textContent = "✍️ 已清空畫布，請重新描寫！";
+        return;
+      }
+      if (!writerInstance) return;
+      document.getElementById("strokeStatusText").textContent = "✍️ 請跟著紅色提示一筆一畫描寫！";
+      writerInstance.quiz({
+        onMistake: function () {
+          document.getElementById("strokeStatusText").textContent = "💡 筆順差一點點，跟著閃爍提示再試一次！";
+        },
+        onComplete: function () {
+          const item = ANNOTATION_LIST[currentAnnotationIdx];
+          const chars = Array.from(item.word);
+          const activeChar = chars[selectedCharIndex] || chars[0];
+          document.getElementById("strokeStatusText").textContent = "🎉 太棒了！筆順完全正確！";
+          AudioEngine.playDingDong();
+          setHostDialogue(`「${activeChar}」字寫得真端正！可以切換下一個字或下一題注釋喔！`);
+        }
+      });
+    }
+
+    /* =========================================================
+       8. 第二階段：升堂判案大考驗（一頁一題）
+       ========================================================= */
+    function enterStage2() {
+      currentStage = 2;
+      currentQuizIdx = 0;
+      document.getElementById("menuSection").classList.add("hidden");
+      document.getElementById("stage1Section").classList.add("hidden");
+      document.getElementById("celebrationSection").classList.add("hidden");
+      document.getElementById("stage2Section").classList.remove("hidden");
+      document.getElementById("switchStageBtn").textContent = "回注釋選單";
+
+      setHostDialogue("升堂！請看清楚題目，選出最正確的注釋喔！");
+      renderQuizPage();
+    }
+
+    function renderQuizPage() {
+      const q = QUIZ_LIST[currentQuizIdx];
+      document.getElementById("quizBadge").textContent = `⚖️ 判案第 ${currentQuizIdx + 1} / 10 題`;
+      document.getElementById("quizScoreBadge").textContent = `目前得分：${quizScore} 分`;
+      document.getElementById("quizPromptText").innerHTML = formatZhuyinHTML(q.prompt);
+
+      const optionsContainer = document.getElementById("quizOptionsContainer");
+      optionsContainer.innerHTML = "";
+
+      const labels = ["①", "②", "③"];
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "friendly-btn option-btn";
+        btn.onclick = () => handleQuizAnswer(idx);
+        btn.innerHTML = `
+          <span class="flex-shrink-0 w-12 h-12 rounded-2xl bg-[#7A5230] text-[#FFFDF7] font-black text-2xl flex items-center justify-center">
+            ${labels[idx]}
+          </span>
+          <span class="zhuyin-text flex-1">${formatZhuyinHTML(optText)}</span>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(selectedIndex) {
+      const q = QUIZ_LIST[currentQuizIdx];
+      const isCorrect = selectedIndex === q.answerIndex;
+
+      if (isCorrect) {
+        AudioEngine.playDingDong();
+        if (!solvedQuizzes[currentQuizIdx]) {
+          solvedQuizzes[currentQuizIdx] = true;
+          quizScore += firstTryFlags[currentQuizIdx] ? 10 : 8;
+        }
+        document.getElementById("quizScoreBadge").textContent = `目前得分：${quizScore} 分`;
+
+        const isLastQuestion = currentQuizIdx === QUIZ_LIST.length - 1;
+        setHostDialogue("判案公正！完全正確，真有廷尉的風範！");
+        speakText("答對了！判案完全正確！");
+
+        showFeedbackModal({
+          isCorrect: true,
+          title: "判案正確！",
+          message: "太棒了！你完全理解這句話的注釋，繼續加油！",
+          btnText: isLastQuestion ? "查看官位昇遷結果" : "繼續下一題",
+          onNext: () => {
+            if (isLastQuestion) {
+              enterCelebrationStage();
+            } else {
+              currentQuizIdx++;
+              renderQuizPage();
+            }
+          }
+        });
+      } else {
+        // 答錯：出現「錯誤.jpg」，張釋之給予溫柔鼓勵並讓孩子重選
+        firstTryFlags[currentQuizIdx] = false;
+        AudioEngine.playGentleTap();
+        const gentleMsg = "差一點點喔！再仔細看看吧！";
+        setHostDialogue(gentleMsg);
+        speakText(gentleMsg);
+
+        showFeedbackModal({
+          isCorrect: false,
+          title: "再審一次喔！",
+          message: gentleMsg,
+          btnText: "回去重新選擇",
+          onNext: () => {
+            // 關閉彈窗讓學生留在原題重選
+          }
+        });
+      }
+    }
+
+    /* =========================================================
+       9. 第三階段：官位昇遷至廷尉慶祝畫面
+       ========================================================= */
+    function enterCelebrationStage() {
+      currentStage = 3;
+      document.getElementById("menuSection").classList.add("hidden");
+      document.getElementById("stage1Section").classList.add("hidden");
+      document.getElementById("stage2Section").classList.add("hidden");
+      document.getElementById("celebrationSection").classList.remove("hidden");
+      document.getElementById("finalScoreText").textContent = `總分：${quizScore} 分`;
+
+      AudioEngine.playFanfare();
+      setHostDialogue("恭喜你官位昇遷至廷尉！以後天下的法律就交給你守護了！");
+      speakFinalCelebration();
+    }
+
+    /* =========================================================
+       10. 回饋官印彈窗 (正確.jpg / 錯誤.jpg)
+       ========================================================= */
+    function showFeedbackModal({ isCorrect, title, message, btnText, onNext }) {
+      const modal = document.getElementById("feedbackModal");
+      const imgEl = document.getElementById("feedbackImg");
+      const fallbackSvg = document.getElementById("feedbackFallbackSvg");
+      const sealChar = document.getElementById("feedbackSealChar");
+
+      // 重置圖片顯示狀態並綁定附檔名：正確.jpg 與 錯誤.jpg
+      imgEl.style.display = "block";
+      fallbackSvg.style.display = "none";
+      sealChar.textContent = isCorrect ? "判" : "再審";
+      sealChar.setAttribute("font-size", isCorrect ? "58" : "42");
+
+      imgEl.onerror = function () {
+        imgEl.style.display = "none";
+        fallbackSvg.style.display = "block";
+      };
+      imgEl.src = isCorrect ? "正確.jpg" : "錯誤.jpg";
+
+      document.getElementById("feedbackTitle").innerHTML = formatZhuyinHTML(title);
+      document.getElementById("feedbackTitle").style.color = isCorrect ? "#1F6B41" : "#B22222";
+      document.getElementById("feedbackMessage").innerHTML = formatZhuyinHTML(message);
+      document.getElementById("feedbackBtnText").innerHTML = formatZhuyinHTML(btnText);
+
+      const actionBtn = document.getElementById("feedbackActionBtn");
+      actionBtn.className = isCorrect
+        ? "friendly-btn jade-btn w-full justify-center"
+        : "friendly-btn voice-btn w-full justify-center";
+
+      modalNextAction = onNext;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeFeedbackModal() {
+      const modal = document.getElementById("feedbackModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      if (typeof modalNextAction === "function") {
+        const fn = modalNextAction;
+        modalNextAction = null;
+        fn();
+      }
+    }
+
+    /* =========================================================
+       11. 輔助功能：注音顯示開關、快速切換關卡、重新開始
+       ========================================================= */
+    function toggleZhuyin() {
+      showZhuyin = !showZhuyin;
+      document.body.classList.toggle("hide-zhuyin", !showZhuyin);
+      document.getElementById("zhuyinBtnLabel").textContent = showZhuyin ? "隱藏注音" : "顯示注音";
+    }
+
+    function toggleStageQuick() {
+      if (currentStage === 0) {
+        enterStage2();
+      } else {
+        backToAnnotationMenu();
+      }
+    }
+
+    function restartAll() {
+      currentQuizIdx = 0;
+      solvedQuizzes = new Array(10).fill(false);
+      quizScore = 0;
+      firstTryFlags = new Array(10).fill(true);
+      backToAnnotationMenu();
+    }
+
+    // 頁面載入完成初始化
+    window.addEventListener("DOMContentLoaded", () => {
+      hydrateStaticZhuyin();
+      renderAnnotationMenu();
+      backToAnnotationMenu();
+    });
+  </script>
+</body>
+</html>
